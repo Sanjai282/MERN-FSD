@@ -1,18 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "mern-jwt-auth-exercise": {
-      "root": "2-MERN -JWT-AUTH-EXERCISE",
-      "framework": "express"
-    },
-    "mern-user-request-exercise": {
-      "root": "3-MERN-USER-REQUEST-EXERCISE",
-      "framework": "express"
-    },
-    "mern-auth-frontend-exercise": {
-      "root": "4-MERN-AUTH-FRONTEND-EXERCISE",
-      "framework": "vite"
-    }
-  },
-  "rewrites": []
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
