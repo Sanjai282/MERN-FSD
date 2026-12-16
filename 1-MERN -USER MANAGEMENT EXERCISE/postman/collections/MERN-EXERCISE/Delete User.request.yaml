@@ -1,0 +1,8 @@
+$kind: http-request
+name: Delete User
+url: 'http://localhost:5000/api/users/:id'
+method: DELETE
+order: 6000
+pathVariables:
+  - key: id
+    value: replace-with-user-id

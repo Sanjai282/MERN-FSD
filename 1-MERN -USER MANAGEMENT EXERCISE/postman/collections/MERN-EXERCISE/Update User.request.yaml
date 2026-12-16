@@ -1,0 +1,19 @@
+$kind: http-request
+name: Update User
+url: 'http://localhost:5000/api/users/:id'
+method: PUT
+order: 5000
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: replace-with-user-id
+body:
+  type: json
+  content: |-
+    {
+      "name": "John Updated",
+      "email": "john@example.com",
+      "age": 31,
+      "role": "user"
+    }

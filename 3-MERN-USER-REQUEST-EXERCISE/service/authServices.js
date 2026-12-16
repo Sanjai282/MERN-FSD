@@ -1,0 +1,36 @@
+const bcrypt = require("bcryptjs");
+const User = require("../model/userSchema");
+
+const registerUser = async ({ name, email, password, age }) => {
+  const normalizedEmail = email?.trim().toLowerCase();
+  const existingUser = await User.findOne({ email: normalizedEmail });
+
+  if (existingUser) {
+    const error = new Error("Email already exists");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return User.create({
+    name,
+    email: normalizedEmail,
+    password,
+    age,
+    role: "USER",
+  });
+};
+
+const loginUser = async ({ email, password }) => {
+  const normalizedEmail = email?.trim().toLowerCase();
+  const user = await User.findOne({ email: normalizedEmail });
+
+  if (!user || !(await bcrypt.compare(password, user.password))) {
+    const error = new Error("Invalid email or password");
+    error.statusCode = 401;
+    throw error;
+  }
+
+  return user;
+};
+
+module.exports = { registerUser, loginUser };

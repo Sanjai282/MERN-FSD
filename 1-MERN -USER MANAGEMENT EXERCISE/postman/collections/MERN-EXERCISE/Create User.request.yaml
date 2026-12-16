@@ -1,0 +1,17 @@
+$kind: http-request
+name: Create User
+url: http://localhost:5000/api/users
+method: POST
+order: 2000
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "age": 30,
+      "password": "password123",
+      "role": "user"
+    }

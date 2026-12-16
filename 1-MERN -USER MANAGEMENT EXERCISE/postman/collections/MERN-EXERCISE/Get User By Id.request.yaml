@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get User By Id
+url: 'http://localhost:5000/api/users/:id'
+method: GET
+order: 4000
+pathVariables:
+  - key: id
+    value: replace-with-user-id

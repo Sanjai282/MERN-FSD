@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get All Users
+url: http://localhost:5000/api/users
+method: GET
+order: 3000
