@@ -1,12 +1,21 @@
 {
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://leave-management-api-50ey.onrender.com/api/:path*"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "-mern-jwt-auth-exercise": {
+      "root": "2-MERN -JWT-AUTH-EXERCISE",
+      "framework": "express"
     },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
+    "-mern-user-request-exercise": {
+      "root": "3-MERN-USER-REQUEST-EXERCISE",
+      "framework": "express"
+    },
+    "-mern-auth-frontend-exercise": {
+      "root": "4-MERN-AUTH-FRONTEND-EXERCISE",
+      "framework": "vite"
     }
+  },
+  "rewrites": [],
+  "bindings": [
+    { "type": "service", "service": "inventory", "format": "url", "env": "INVENTORY_URL" }
   ]
 }
