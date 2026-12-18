@@ -30,7 +30,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: 4-MERN-AUTH-FRONTEND-EXERCISE
-        run: npm ci
+        run: npm ci --workspaces=false --include=optional
 
       - name: Build
         working-directory: 4-MERN-AUTH-FRONTEND-EXERCISE
