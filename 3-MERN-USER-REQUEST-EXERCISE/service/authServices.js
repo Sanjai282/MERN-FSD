@@ -2,6 +2,11 @@ const bcrypt = require("bcryptjs");
 const User = require("../model/userSchema");
 
 const registerUser = async ({ name, email, password, age }) => {
+  if (!name?.trim() || !email?.trim() || !password || age === undefined) {
+    const error = new Error("Name, email, password and age are required");
+    error.statusCode = 400;
+    throw error;
+  }
   const normalizedEmail = email?.trim().toLowerCase();
   const existingUser = await User.findOne({ email: normalizedEmail });
 

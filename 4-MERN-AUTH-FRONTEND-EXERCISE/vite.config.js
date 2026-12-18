@@ -5,7 +5,7 @@ const BACKEND = "http://localhost:5000";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/MERN-FSD/",
+  base: "/",
   server: {
     proxy: {
       "/api": { target: BACKEND, changeOrigin: true },
