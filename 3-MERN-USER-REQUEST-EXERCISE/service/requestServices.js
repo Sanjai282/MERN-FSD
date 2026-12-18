@@ -6,7 +6,7 @@ const createRequest = (userId, requestData) =>
   Request.create({
     title: requestData.title,
     description: requestData.description,
-    status: requestData.status,
+    status: "PENDING",
     user: userId,
   }).then((request) => request.populate("user", userFields));
 

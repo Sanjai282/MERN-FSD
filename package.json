@@ -1,0 +1,20 @@
+{
+  "name": "mern-fsd-exercises",
+  "private": true,
+  "workspaces": [
+    "1-MERN -USER MANAGEMENT EXERCISE",
+    "2-MERN -JWT-AUTH-EXERCISE",
+    "3-MERN-USER-REQUEST-EXERCISE",
+    "4-MERN-AUTH-FRONTEND-EXERCISE",
+    "5-MERN-REQUEST-WORKFLOW-EXERCISE/server",
+    "5-MERN-REQUEST-WORKFLOW-EXERCISE/client"
+  ],
+  "scripts": {
+    "start:user-management": "npm run start --workspace=mern-user-management-exercise",
+    "start:jwt-auth": "npm run start --workspace=2-mern--jwt-auth-exercise",
+    "start:user-request": "npm run start --workspace=3-mern-user-request-exercise",
+    "start:workflow": "npm run start --workspace=server",
+    "dev:auth-frontend": "npm run dev --workspace=4-mern-auth-frontend-exercise",
+    "dev:workflow-client": "npm run dev --workspace=client"
+  }
+}

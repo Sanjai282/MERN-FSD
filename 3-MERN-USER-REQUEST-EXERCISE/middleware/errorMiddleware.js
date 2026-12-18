@@ -5,7 +5,8 @@ const notFound = (req, res, next) => {
 };
 
 const errorHandler = (err, req, res, next) => {
-  let statusCode = res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+  let statusCode =
+    err.statusCode || err.status || (res.statusCode !== 200 ? res.statusCode : 500);
   let message = err.message || "Server Error";
 
   if (err.name === "ValidationError") {
@@ -14,7 +15,7 @@ const errorHandler = (err, req, res, next) => {
       .map((item) => item.message)
       .join(", ");
   } else if (err.code === 11000) {
-    statusCode = 400;
+    statusCode = 409;
     const field = Object.keys(err.keyValue || {})[0];
     message = field
       ? `${field} already exists`

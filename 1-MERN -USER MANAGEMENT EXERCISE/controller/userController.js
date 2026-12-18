@@ -1,15 +1,15 @@
 const userService = require('../service/userServices');
 
-const addUser = async (req, res) => {
+const addUser = async (req, res, next) => {
   try {
     const user = await userService.addUser(req.body);
     res.status(201).json(user);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-const getAUser = async (req, res) => {
+const getAUser = async (req, res, next) => {
     try {
         const user = await userService.getAUser(req.params.id);
         if (!user) {
@@ -17,20 +17,20 @@ const getAUser = async (req, res) => {
         }
         res.status(200).json(user);
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        next(error);
     }
 };  
 
-const getAllUsers = async (req, res) => {
+const getAllUsers = async (req, res, next) => {
     try {
         const users = await userService.getAllUsers();  
         res.status(200).json(users);
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        next(error);
     }
 };
 
-const updateUser = async (req, res) => {
+const updateUser = async (req, res, next) => {
     try {
         const user = await userService.updateUser(req.params.id, req.body);
         if (!user) {
@@ -38,11 +38,11 @@ const updateUser = async (req, res) => {
         }
         res.status(200).json(user);
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        next(error);
     }
 };
 
-const deleteUser = async (req, res) => {
+const deleteUser = async (req, res, next) => {
     try {
         const user = await userService.deleteUser(req.params.id);
         if (!user) {
@@ -50,7 +50,7 @@ const deleteUser = async (req, res) => {
         }
         res.status(200).json({ message: 'User deleted successfully' });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        next(error);
     }
 };
 
